@@ -1,0 +1,282 @@
+/* ============================================
+   AKAN — CINEMATIC PORTFOLIO SHOWCASE
+   Add this block to css/style.css
+   ============================================ */
+
+/* ── Category Nav Strip ── */
+.cat-nav-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  white-space: nowrap;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #484848;
+  background: transparent;
+  border: none;
+  cursor: none;
+  transition: color 0.3s ease;
+  flex-shrink: 0;
+}
+.cat-nav-btn:hover { color: #909090; }
+.cat-nav-btn.active { color: #f0f0f0; }
+
+.cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-size: 8px;
+  border-radius: 50%;
+  background: #1e1e1e;
+  color: #606060;
+  transition: background 0.3s, color 0.3s;
+}
+.cat-nav-btn.active .cat-count {
+  background: #303030;
+  color: #c8c8c8;
+}
+
+/* Animated underline bar */
+.cat-bar {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c8c8c8, transparent);
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left;
+}
+.cat-nav-btn.active .cat-bar { transform: scaleX(1); }
+
+/* ── Hero Panel / Video Layers ── */
+#hero-panel { background: #0a0a0a; }
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  will-change: opacity;
+}
+.hero-layer.active { opacity: 1; }
+
+.hero-layer video,
+.hero-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Subtle zoom on active hero */
+.hero-layer.active video,
+.hero-layer.active img {
+  animation: hero-slow-zoom 12s ease-out forwards;
+}
+@keyframes hero-slow-zoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1); }
+}
+
+/* ── Scan Lines ── */
+.scan-lines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.06) 2px,
+    rgba(0,0,0,0.06) 4px
+  );
+  opacity: 0.4;
+}
+
+/* ── Hero Text Transition ── */
+.hero-text-transition {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.hero-text-transition.transitioning {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ── Reel Strip ── */
+#reel-track {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+#reel-track::-webkit-scrollbar { display: none; }
+
+.reel-item {
+  width: clamp(180px, 22vw, 260px);
+  cursor: none;
+}
+@media (max-width: 640px) {
+  .reel-item { width: 72vw; }
+}
+
+.reel-thumb {
+  position: relative;
+  aspect-ratio: 9/16;
+  background: #111;
+  overflow: hidden;
+  border: 1px solid #1e1e1e;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.reel-item:hover .reel-thumb,
+.reel-item.reel-active .reel-thumb {
+  border-color: #606060;
+  transform: translateY(-3px);
+}
+.reel-item.reel-active .reel-thumb {
+  border-color: #c8c8c8;
+  box-shadow: 0 0 0 1px #c8c8c820, 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.reel-thumb video,
+.reel-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.reel-item:hover .reel-thumb video,
+.reel-item:hover .reel-thumb img { transform: scale(1.05); }
+
+/* Overlay on thumb hover */
+.reel-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8,8,8,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+.reel-item:hover .reel-thumb-overlay { opacity: 1; }
+.reel-item.reel-active .reel-thumb-overlay { opacity: 0; }
+
+.reel-play-icon {
+  font-size: 20px;
+  color: #f0f0f0;
+  opacity: 0.9;
+  line-height: 1;
+}
+
+/* Bottom label on thumb */
+.reel-thumb-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px 10px 10px;
+  background: linear-gradient(to top, #080808ee, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 3;
+}
+.reel-cat-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #808080;
+}
+.reel-title-tag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #f0f0f0;
+  line-height: 1.1;
+}
+
+/* Active state indicator on thumb */
+.reel-item.reel-active .reel-thumb::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, #c8c8c8, transparent);
+  z-index: 4;
+}
+
+/* Placeholder thumb */
+.reel-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d0d0d;
+  border: 1px dashed #252525 !important;
+}
+.reel-placeholder-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* ── Reel Arrow Buttons ── */
+.reel-arrow {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2a2a2a;
+  color: #606060;
+  background: transparent;
+  cursor: none;
+  transition: all 0.2s ease;
+}
+.reel-arrow:hover {
+  border-color: #808080;
+  color: #f0f0f0;
+}
+.reel-arrow:disabled {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* ── Progress Dots ── */
+.reel-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #252525;
+  transition: all 0.3s ease;
+  cursor: none;
+}
+.reel-dot.active {
+  background: #808080;
+  width: 20px;
+  border-radius: 2px;
+}
+
+/* ── Items hidden by category filter ── */
+.reel-item.cat-hidden {
+  display: none;
+}
+
+/* ── Scrollbar hidden globally ── */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar { display: none; }

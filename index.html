@@ -19,6 +19,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/portfolio.css" />
     <!-- favicon  -->
     <link rel="icon" type="image/png" href="images/98AD2F82-9B04-49E9-8D54-7AD62AB81274.PNG" />
   </head>
@@ -514,202 +515,435 @@
       </div>
     </section>
 
-    <!-- ===== PORTFOLIO / WORK ===== -->
-    <section id="work" class="py-24 px-8 md:px-16">
-      <div class="max-w-7xl mx-auto">
-        <div
-          class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
-        >
-          <div data-scroll-reveal>
-            <p class="section-label mb-3 font-semibold font-serif font-stretch-50% hover:text-[#f0f0f0] ease-in-out-3s text-[clamp(5px,4vw,10px)] leading-none chrome-text-gradient">Portfolio</p>
-            <h2
-              class="font-['Bebas_Neue'] text-[clamp(48px,8vw,90px)] leading-none chrome-text-gradient"
-            >
-              Selected<br />Work
-            </h2>
+<!-- ===== PORTFOLIO / WORK — CINEMATIC CATEGORY SHOWCASE ===== -->
+<section id="work" class="relative bg-[#080808] overflow-hidden">
+
+  <!-- Section header -->
+  <div class="max-w-7xl mx-auto px-8 md:px-16 pt-24 pb-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div data-scroll-reveal>
+        <p class="section-label mb-3 chrome-text-gradient">Portfolio</p>
+        <h2 class="font-['Bebas_Neue'] text-[clamp(48px,8vw,90px)] leading-none chrome-text-gradient">
+          Selected<br />Work
+        </h2>
+      </div>
+      <a href="https://www.instagram.com/akanthecreator" target="_blank" rel="noopener noreferrer"
+        class="font-['Space_Mono'] text-xs tracking-[0.2em] uppercase text-[#808080] hover:text-[#f0f0f0] transition-colors flex items-center gap-2 group self-start md:self-auto" data-scroll-reveal>
+        View All on Instagram
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── CATEGORY NAVIGATION STRIP ── -->
+  <div class="sticky top-[72px] z-30 bg-[#080808]/95 backdrop-blur-sm border-b border-[#1a1a1a]">
+    <div class="max-w-7xl mx-auto px-8 md:px-16">
+      <div id="cat-nav" class="flex items-center gap-0 overflow-x-auto scrollbar-none">
+
+        <button class="cat-nav-btn active" data-cat="all">
+          <span class="cat-label">All Work</span>
+          <span class="cat-count" id="count-all">12</span>
+          <span class="cat-bar"></span>
+        </button>
+        <button class="cat-nav-btn" data-cat="video">
+          <span class="cat-label">Videography</span>
+          <span class="cat-count" id="count-video">4</span>
+          <span class="cat-bar"></span>
+        </button>
+        <button class="cat-nav-btn" data-cat="photo">
+          <span class="cat-label">Photography</span>
+          <span class="cat-count" id="count-photo">3</span>
+          <span class="cat-bar"></span>
+        </button>
+        <button class="cat-nav-btn" data-cat="commercial">
+          <span class="cat-label">Commercial</span>
+          <span class="cat-count" id="count-commercial">3</span>
+          <span class="cat-bar"></span>
+        </button>
+        <button class="cat-nav-btn" data-cat="fashion">
+          <span class="cat-label">Fashion</span>
+          <span class="cat-count" id="count-fashion">3</span>
+          <span class="cat-bar"></span>
+        </button>
+        <button class="cat-nav-btn" data-cat="events">
+          <span class="cat-label">Events</span>
+          <span class="cat-count" id="count-events">3</span>
+          <span class="cat-bar"></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FEATURED HERO PANEL ── -->
+  <!-- Changes with each category switch — full-bleed video with cinematic reveal -->
+  <div id="hero-panel" class="relative w-full overflow-hidden" style="height: clamp(400px, 60vw, 700px);">
+
+    <!-- Video layers — one per category, cross-fade between them -->
+    <div class="hero-layer active" data-hero="all">
+      <video src="images/SnapInsta.to_AQO814npf-k2Bl5TDF8qtVni6i7FIrlW4UaObef_c9LK5izCcdyTPZ39RicdvQuuamG6aNwXxfjvfiM9VGw80nxM.mp4"
+        autoplay muted loop playsinline></video>
+    </div>
+    <div class="hero-layer" data-hero="video">
+      <video src="images/SnapInsta.to_AQO814npf-k2Bl5TDF8qtVni6i7FIrlW4UaObef_c9LK5izCcdyTPZ39RicdvQuuamG6aNwXxfjvfiM9VGw80nxM.mp4"
+        muted loop playsinline></video>
+    </div>
+    <div class="hero-layer" data-hero="photo">
+      <img src="images/daaa4717-5345-43f1-bf2c-a25181ccebcc.png" alt="Photography Hero"/>
+    </div>
+    <div class="hero-layer" data-hero="commercial">
+      <video src="images/SnapInsta.to_AQM_pPKFPJ7i2VyFtVuTRTexihRph98s4F5IkeJNxHUNueTFAtkUvBrrSLfN7ePe9EbCPn4KNXcP9vRFhp_o3qAKaaaeisnfv0Os3iE.mp4"
+        muted loop playsinline></video>
+    </div>
+    <div class="hero-layer" data-hero="fashion">
+      <video src="images/SnapInsta.to_AQOXhkV_uTkyyh35HR2zY031jWJm4LpMCIgbemJdVSEOUYbhtMtDHBa-MYRFoFvpPu2ldHDiFyj8sDtXr0SI6XrPo7ItklAgVIa8szU.mp4"
+        muted loop playsinline></video>
+    </div>
+    <div class="hero-layer" data-hero="events">
+      <video src="images/SnapInsta.to_AQPu1yTS_xwYvEz4E9HZg2RPULkserTdtFSeMBLe0xd57QvaZWF758olus3s8cflCu8eXjTI7s0Y7ovAv3dg3wndtQnP8kECjL_hPGg.mp4"
+        muted loop playsinline></video>
+    </div>
+
+    <!-- Cinematic gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#08080820] to-transparent pointer-events-none z-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#080808]/60 via-transparent to-transparent pointer-events-none z-10"></div>
+
+    <!-- Hero text overlay -->
+    <div class="absolute bottom-0 left-0 right-0 z-20 px-8 md:px-16 pb-10 max-w-7xl mx-auto">
+      <div id="hero-label" class="hero-text-transition">
+        <p id="hero-cat-label" class="font-['Space_Mono'] text-[9px] tracking-[0.4em] text-[#808080] uppercase mb-2">All Categories</p>
+        <h3 id="hero-title" class="font-['Bebas_Neue'] text-[clamp(32px,5vw,64px)] leading-none chrome-text-gradient">Featured Reel</h3>
+        <p id="hero-desc" class="font-['Barlow_Condensed'] text-base text-[#606060] mt-2 max-w-md">
+          A full body of work spanning cinematic videography, photography, fashion, and commercial production.
+        </p>
+      </div>
+    </div>
+
+    <!-- Scan line decoration -->
+    <div class="absolute inset-0 pointer-events-none z-10 scan-lines"></div>
+
+    <!-- Corner accents -->
+    <div class="absolute top-4 left-4 w-8 h-8 border-t border-l border-[#ffffff20] z-20 pointer-events-none"></div>
+    <div class="absolute top-4 right-4 w-8 h-8 border-t border-r border-[#ffffff20] z-20 pointer-events-none"></div>
+    <div class="absolute bottom-4 left-4 w-8 h-8 border-b border-l border-[#ffffff20] z-20 pointer-events-none hidden md:block"></div>
+    <div class="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-[#ffffff20] z-20 pointer-events-none hidden md:block"></div>
+
+    <!-- Timecode decoration -->
+    <div class="absolute top-5 right-16 z-20 pointer-events-none hidden md:flex items-center gap-3">
+      <div class="w-1.5 h-1.5 rounded-full bg-[#ff3333] animate-pulse"></div>
+      <span id="timecode" class="font-['Space_Mono'] text-[9px] text-[#ffffff30] tracking-widest">00:00:00:00</span>
+    </div>
+
+  </div>
+
+  <!-- ── REEL STRIP — horizontal scroll of all items in active category ── -->
+  <div class="max-w-7xl mx-auto px-8 md:px-16 pt-8 pb-4">
+    <div class="flex items-center justify-between mb-5">
+      <p class="font-['Space_Mono'] text-[9px] tracking-[0.3em] text-[#484848] uppercase">
+        <span id="reel-label">All Work</span> · <span id="reel-count">12 items</span>
+      </p>
+      <!-- Scroll arrows for reel -->
+      <div class="flex gap-2">
+        <button id="reel-prev" class="reel-arrow" aria-label="Previous">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button id="reel-next" class="reel-arrow" aria-label="Next">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Reel container — horizontal scroll -->
+    <div id="reel-track" class="flex gap-3 overflow-x-auto scrollbar-none pb-4 snap-x snap-mandatory">
+
+      <!-- ═══ ALL / VIDEOGRAPHY ═══ -->
+
+      <div class="reel-item snap-start shrink-0" data-category="video" data-title="Music Video Reel" data-desc="High-energy music video production" data-hero-src="images/SnapInsta.to_AQO814npf-k2Bl5TDF8qtVni6i7FIrlW4UaObef_c9LK5izCcdyTPZ39RicdvQuuamG6aNwXxfjvfiM9VGw80nxM.mp4" data-hero-type="video">
+        <div class="reel-thumb">
+          <video src="images/SnapInsta.to_AQO814npf-k2Bl5TDF8qtVni6i7FIrlW4UaObef_c9LK5izCcdyTPZ39RicdvQuuamG6aNwXxfjvfiM9VGw80nxM.mp4" muted loop playsinline></video>
+          <div class="reel-thumb-overlay">
+            <span class="reel-play-icon">▶</span>
           </div>
-          <a
-            href="https://www.instagram.com/akanthecreator?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-['Space_Mono'] text-xs tracking-[0.2em] uppercase text-[#808080] hover:text-[#f0f0f0] transition-colors flex items-center gap-2 group self-start md:self-auto"
-            data-scroll-reveal
-          >
-            View All on Instagram
-            <svg
-              class="w-4 h-4 group-hover:translate-x-1 transition-transform"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.5"
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Video</span>
+            <span class="reel-title-tag">Music Video Reel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="video" data-title="Music Video Reel" data-desc="High-energy music video production" data-hero-src="images/ALGORITHM - YAK2RACKS.MP4" data-hero-type="video">
+        <div class="reel-thumb">
+          <video src="images/ALGORITHM - YAK2RACKS.MP4" muted loop playsinline></video>
+          <div class="reel-thumb-overlay">
+            <span class="reel-play-icon">▶</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Video</span>
+            <span class="reel-title-tag">Music Video Reel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="video" data-title="Short Films" data-desc="Cinematic short form storytelling" data-hero-src="images/SnapInsta.to_AQPooFY6qsDONdRBKzD5XOCnGNSIsEZe-W4xW2OPqUg0WCi5s38FBD5tVYdOBV1mPSdkPKZScSF4tHh3U28ylV2YrNZXlfFNCDuw8D4.mp4" data-hero-type="video">
+        <div class="reel-thumb">
+          <video src="images/SnapInsta.to_AQPooFY6qsDONdRBKzD5XOCnGNSIsEZe-W4xW2OPqUg0WCi5s38FBD5tVYdOBV1mPSdkPKZScSF4tHh3U28ylV2YrNZXlfFNCDuw8D4.mp4" muted loop playsinline></video>
+          <div class="reel-thumb-overlay">
+            <span class="reel-play-icon">▶</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Video</span>
+            <span class="reel-title-tag">Short Films</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="video" data-title="Short Films" data-desc="Cinematic short form storytelling" data-hero-src="images/XFVL3514.mp4" data-hero-type="video">
+        <div class="reel-thumb">
+          <video src="images/XFVL3514.MP4" muted loop playsinline></video>
+          <div class="reel-thumb-overlay">
+            <span class="reel-play-icon">▶</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Video</span>
+            <span class="reel-title-tag">Short Films</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Placeholder video slots — Videography -->
+      <div class="reel-item snap-start shrink-0" data-category="video" data-title="Documentary" data-desc="Real stories, real people" data-hero-src="images/YOUR_VIDEO_3.mp4" data-hero-type="video">
+        <div class="reel-thumb reel-placeholder">
+          <video src="" muted loop playsinline></video>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 10l4.553-2.069A1 1 0 0121 8.868v6.264a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
             </svg>
-          </a>
-        </div>
-
-        <!-- Filter tabs -->
-        <div class="flex gap-6 mb-12 flex-wrap" data-scroll-reveal>
-          <button
-            class="filter-btn active font-['Space_Mono'] text-[10px] tracking-[0.3em] uppercase pb-1"
-            data-filter="all"
-          >
-            All
-          </button>
-          <button
-            class="filter-btn font-['Space_Mono'] text-[10px] tracking-[0.3em] uppercase pb-1"
-            data-filter="photo"
-          >
-            Photography
-          </button>
-          <button
-            class="filter-btn font-['Space_Mono'] text-[10px] tracking-[0.3em] uppercase pb-1"
-            data-filter="video"
-          >
-            Videography
-          </button>
-          <button
-            class="filter-btn font-['Space_Mono'] text-[10px] tracking-[0.3em] uppercase pb-1"
-            data-filter="commercial"
-          >
-            Commercial
-          </button>
-          <button
-            class="filter-btn font-['Space_Mono'] text-[10px] tracking-[0.3em] uppercase pb-1"
-            data-filter="fashion"
-          >
-            Fashion
-          </button>
-        </div>
-
-        <!-- Portfolio Grid -->
-        <div class="portfolio-grid grid grid-cols-1 md:grid-cols-12 gap-3">
-
-  <!-- Item 1 — Large -->
-<div class="portfolio-item col-span-1 md:col-span-7 row-span-2 group relative overflow-hidden cursor-pointer" 
-     data-category="photo" data-scroll-reveal>
-  <div class="relative w-full" style="padding-top: 85%;">
-    <img
-      src="images/daaa4717-5345-43f1-bf2c-a25181ccebcc.png"
-      alt="Portrait Series"
-      class="item1-img absolute inset-0 w-full h-full object-cover 
-             group-hover:scale-105 transition-transform duration-700"
-    />
-
-    <!-- hover overlay -->
-    <div class="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent 
-                to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 
-                pointer-events-none"></div>
-
-    <!-- caption -->
-    <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 
-                group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-      <p class="font-['Space_Mono'] text-[9px] tracking-[0.3em] text-[#909090] uppercase mb-1">Photography</p>
-      <h3 class="font-['Bebas_Neue'] text-2xl tracking-wider text-[#f0f0f0]">Portrait Series</h3>
-    </div>
-
-    <!-- corner accents -->
-    <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#808080] 
-                opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-    <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-[#808080] 
-                opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-  </div>
-</div>
-
-  <!-- Item 2 -->
-  <div class="portfolio-item col-span-1 md:col-span-5 group relative overflow-hidden cursor-pointer" data-category="video" data-scroll-reveal data-delay="100">
-    <div class="aspect-[16/9] bg-[#161616] relative overflow-hidden">
-      <video
-        src="images/SnapInsta.to_AQO814npf-k2Bl5TDF8qtVni6i7FIrlW4UaObef_c9LK5izCcdyTPZ39RicdvQuuamG6aNwXxfjvfiM9VGw80nxM.mp4"
-        class="absolute inset-0 w-full h-full object-cover"
-        autoplay muted loop playsinline
-      ></video>
-      <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#080808]">
-        <p class="font-['Space_Mono'] text-[9px] tracking-[0.3em] text-[#909090] uppercase mb-1">Videography</p>
-        <h3 class="font-['Bebas_Neue'] text-xl tracking-wider text-[#f0f0f0]">Music Video Reel</h3>
-      </div>
-    </div>
-  </div>
-
-  <!-- Item 3 -->
-  <div class="portfolio-item col-span-1 md:col-span-5 group relative overflow-hidden cursor-pointer" data-category="commercial" data-scroll-reveal data-delay="200">
-    <div class="aspect-[16/9] bg-[#161616] relative overflow-hidden">
-      <video
-        src="images/SnapInsta.to_AQM_pPKFPJ7i2VyFtVuTRTexihRph98s4F5IkeJNxHUNueTFAtkUvBrrSLfN7ePe9EbCPn4KNXcP9vRFhp_o3qAKaaaeisnfv0Os3iE.mp4"
-        class="absolute inset-0 w-full h-full object-cover"
-        autoplay muted loop playsinline
-      ></video>
-      <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#080808]">
-        <p class="font-['Space_Mono'] text-[9px] tracking-[0.3em] text-[#909090] uppercase mb-1">Commercial</p>
-        <h3 class="font-['Bebas_Neue'] text-xl tracking-wider text-[#f0f0f0]">Brand Campaigns</h3>
-      </div>
-    </div>
-  </div>
-
-  <!-- Item 4 -->
-  <div class="portfolio-item col-span-1 md:col-span-4 group relative overflow-hidden cursor-pointer" data-category="fashion" data-scroll-reveal data-delay="150">
-    <div class="aspect-[3/4] bg-[#161616] relative overflow-hidden">
-      <video
-        src="images/SnapInsta.to_AQOXhkV_uTkyyh35HR2zY031jWJm4LpMCIgbemJdVSEOUYbhtMtDHBa-MYRFoFvpPu2ldHDiFyj8sDtXr0SI6XrPo7ItklAgVIa8szU.mp4"
-        class="absolute inset-0 w-full h-full object-cover"
-        autoplay muted loop playsinline
-      ></video>
-      <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#080808]">
-        <p class="font-['Space_Mono'] text-[9px] tracking-[0.3em] text-[#909090] uppercase mb-1">Music/Fashion</p>
-        <h3 class="font-['Bebas_Neue'] text-xl tracking-wider text-[#f0f0f0]">BTS Editorials</h3>
-      </div>
-    </div>
-  </div>
-
-  <!-- Item 5 -->
-  <div class="portfolio-item col-span-1 md:col-span-4 group relative overflow-hidden cursor-pointer" data-category="photo" data-scroll-reveal data-delay="200">
-    <div class="aspect-[3/4] bg-[#161616] relative overflow-hidden">
-      <video classname="second-child"
-        src="images/SnapInsta.to_AQPu1yTS_xwYvEz4E9HZg2RPULkserTdtFSeMBLe0xd57QvaZWF758olus3s8cflCu8eXjTI7s0Y7ovAv3dg3wndtQnP8kECjL_hPGg.mp4"
-        class="absolute inset-0 w-full h-full object-cover"
-        autoplay muted loop playsinline
-      ></video>
-      <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#080808]">
-        <p class="font-['Space_Mono'] text-[9px] tracking-[0.3em] text-[#909090] uppercase mb-1">Photography</p>
-        <h3 class="font-['Bebas_Neue'] text-xl tracking-wider text-[#f0f0f0]">Event Coverage</h3>
-      </div>
-    </div>
-  </div>
-
-  <!-- Item 6 -->
-  <div class="portfolio-item col-span-1 md:col-span-4 group relative overflow-hidden cursor-pointer" data-category="video" data-scroll-reveal data-delay="250">
-    <div class="aspect-[3/4] bg-[#161616] relative overflow-hidden">
-      <video classname="second-child"
-        src="images/SnapInsta.to_AQPooFY6qsDONdRBKzD5XOCnGNSIsEZe-W4xW2OPqUg0WCi5s38FBD5tVYdOBV1mPSdkPKZScSF4tHh3U28ylV2YrNZXlfFNCDuw8D4.mp4"
-        class="absolute inset-0 w-full h-full object-cover"
-        autoplay muted loop playsinline
-      ></video>
-      <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#080808]">
-        <p class="font-['Space_Mono'] text-[9px] tracking-[0.3em] text-[#909090] uppercase mb-1">Videography</p>
-        <h3 class="font-['Bebas_Neue'] text-xl tracking-wider text-[#f0f0f0]">Short Films</h3>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-        <div class="text-center mt-12" data-scroll-reveal>
-          <a
-            href="https://www.instagram.com/akanthecreator?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-            target="_blank"
-            rel="noopener noreferrer"
-            class="chrome-btn font-['Space_Mono'] text-xs tracking-[0.2em] uppercase px-10 py-4"
-          >
-            See More on Instagram
-          </a>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Documentary</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Video</span>
+            <span class="reel-title-tag">Documentary</span>
+          </div>
         </div>
       </div>
-    </section>
 
+      <div class="reel-item snap-start shrink-0" data-category="video" data-title="Live Performance" data-desc="Concert and stage coverage" data-hero-src="images/AFLZ1343.MP4" data-hero-type="video">
+        <div class="reel-thumb reel-placeholder">
+          <video src="images/AFLZ1343.MP4" muted loop playsinline></video>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 10l4.553-2.069A1 1 0 0121 8.868v6.264a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Live Performance</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Video</span>
+            <span class="reel-title-tag">Live Performance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PHOTOGRAPHY ═══ -->
+
+      <div class="reel-item snap-start shrink-0" data-category="photo" data-title="Portrait Series" data-desc="Intimate portraiture and editorial" data-hero-src="images/daaa4717-5345-43f1-bf2c-a25181ccebcc.png" data-hero-type="image">
+        <div class="reel-thumb">
+          <img src="images/daaa4717-5345-43f1-bf2c-a25181ccebcc.png" alt="Portrait Series"/>
+          <div class="reel-thumb-overlay">
+            <span class="reel-play-icon">⊕</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Photo</span>
+            <span class="reel-title-tag">Portrait Series</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="photo" data-title="Street Photography" data-desc="Lagos street life and culture" data-hero-src="images/58b3aa22-d03e-4c21-a592-49f656e1ffd5.png" data-hero-type="image">
+        <div class="reel-thumb reel-placeholder">
+          <img src="images/58b3aa22-d03e-4c21-a592-49f656e1ffd5.png" alt="Style Portraits"/>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Street Photography</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Photo</span>
+            <span class="reel-title-tag">Street Photography</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="photo" data-title="Editorial Shoot" data-desc="Magazine-grade editorial work" data-hero-src="images/SnapInsta.to_695695587_18552038659067091_8458884823823793806_n.jpg" data-hero-type="image">
+        <div class="reel-thumb reel-placeholder">
+          <img src="images/SnapInsta.to_695695587_18552038659067091_8458884823823793806_n.jpg" alt="Style Portraits"/>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Editorial Shoot</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Photo</span>
+            <span class="reel-title-tag">Editorial Shoot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ COMMERCIAL ═══ -->
+
+      <div class="reel-item snap-start shrink-0" data-category="commercial" data-title="Brand Campaigns" data-desc="Product and brand storytelling" data-hero-src="images/CALL TO BAR -X- ACTIVE RUN COMMUNITY.MP4" data-hero-type="video">
+        <div class="reel-thumb">
+          <video src="images/CALL TO BAR -X- ACTIVE RUN COMMUNITY.MP4" muted loop playsinline></video>
+          <div class="reel-thumb-overlay"><span class="reel-play-icon">▶</span></div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Commercial</span>
+            <span class="reel-title-tag">Brand Campaigns</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="commercial" data-title="Product Showcase" data-desc="Clean commercial product shoots" data-hero-src="images/SnapInsta.to_AQM_pPKFPJ7i2VyFtVuTRTexihRph98s4F5IkeJNxHUNueTFAtkUvBrrSLfN7ePe9EbCPn4KNXcP9vRFhp_o3qAKaaaeisnfv0Os3iE.mp4" data-hero-type="video">
+        <div class="reel-thumb reel-placeholder">
+           <video src="images/SnapInsta.to_AQM_pPKFPJ7i2VyFtVuTRTexihRph98s4F5IkeJNxHUNueTFAtkUvBrrSLfN7ePe9EbCPn4KNXcP9vRFhp_o3qAKaaaeisnfv0Os3iE.mp4" muted loop playsinline></video>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Product Showcase</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Commercial</span>
+            <span class="reel-title-tag">Product Showcase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="commercial" data-title="Corporate Identity" data-desc="Corporate visuals and brand films" data-hero-src="images/SnapInsta.to_AQPxhx14bQYG38Q3PEU0802Ro4BiNj_jFLRUA1GY6lBDiK_8xeJKIKNQ-qi3rPLUeuROp6gTGJZa4KQloWMuZrXcFGOFj3KBduR_RC8.mp4" data-hero-type="video">
+        <div class="reel-thumb reel-placeholder">
+          <video src="images/SnapInsta.to_AQPxhx14bQYG38Q3PEU0802Ro4BiNj_jFLRUA1GY6lBDiK_8xeJKIKNQ-qi3rPLUeuROp6gTGJZa4KQloWMuZrXcFGOFj3KBduR_RC8.mp4" muted loop playsinline></video>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Corporate Identity</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Commercial</span>
+            <span class="reel-title-tag">Corporate Identity</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ FASHION ═══ -->
+
+      <div class="reel-item snap-start shrink-0" data-category="fashion" data-title="BTS Editorials" data-desc="Behind the scenes on set" data-hero-src="images/SnapInsta.to_AQOXhkV_uTkyyh35HR2zY031jWJm4LpMCIgbemJdVSEOUYbhtMtDHBa-MYRFoFvpPu2ldHDiFyj8sDtXr0SI6XrPo7ItklAgVIa8szU.mp4" data-hero-type="video">
+        <div class="reel-thumb">
+          <video src="images/SnapInsta.to_AQOXhkV_uTkyyh35HR2zY031jWJm4LpMCIgbemJdVSEOUYbhtMtDHBa-MYRFoFvpPu2ldHDiFyj8sDtXr0SI6XrPo7ItklAgVIa8szU.mp4" muted loop playsinline></video>
+          <div class="reel-thumb-overlay"><span class="reel-play-icon">▶</span></div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Fashion</span>
+            <span class="reel-title-tag">BTS Editorials</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="fashion" data-title="Lookbook" data-desc="Seasonal lookbook campaigns" data-hero-src="images/SnapInsta.to_AQOmtG-DE8tFpoocoegaoC4bDigWB4-VZxpx76HLzACkg79L1-TrOs-XC1fodY091LFIM0RZzrUuKhyfx1n0EYHqBuZBNRA3MaRDmYQ.mp4" data-hero-type="video">
+        <div class="reel-thumb reel-placeholder">
+          <video src="images/SnapInsta.to_AQOmtG-DE8tFpoocoegaoC4bDigWB4-VZxpx76HLzACkg79L1-TrOs-XC1fodY091LFIM0RZzrUuKhyfx1n0EYHqBuZBNRA3MaRDmYQ.mp4" muted loop playsinline></video>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Lookbook</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Fashion</span>
+            <span class="reel-title-tag">Lookbook</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="fashion" data-title="Style Portraits" data-desc="High fashion portrait sessions" data-hero-src="images/SnapInsta.to_AQNd07-0_sBZ8lyABq5CmFmDycidSBlZ2KtmnlnWBu8JA0T_MGyak7HzFQmp0OxaO70by8I3lZHnAj_7fJFkDJie8koEfxrhRam8ElU.mp4" data-hero-type="video">
+        <div class="reel-thumb reel-placeholder">
+          <video src="images/SnapInsta.to_AQNd07-0_sBZ8lyABq5CmFmDycidSBlZ2KtmnlnWBu8JA0T_MGyak7HzFQmp0OxaO70by8I3lZHnAj_7fJFkDJie8koEfxrhRam8ElU.mp4" muted loop playsinline></video>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Style Portraits</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Fashion</span>
+            <span class="reel-title-tag">Style Portraits</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ EVENTS ═══ -->
+
+      <div class="reel-item snap-start shrink-0" data-category="events" data-title="Event Coverage" data-desc="Live event documentation" data-hero-src="images/Mummy 70th birthday reel.MP4" data-hero-type="video">
+        <div class="reel-thumb">
+          <video src="images/Mummy 70th birthday reel.MP4" muted loop playsinline></video>
+          <div class="reel-thumb-overlay"><span class="reel-play-icon">▶</span></div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Events</span>
+            <span class="reel-title-tag">Event Coverage</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="events" data-title="Concerts & Shows" data-desc="Live music and performances" data-hero-src="images/SnapInsta.to_AQOJOSQATMHYtGgs3TA0EtcwCaMUhj6IcFGjRuLei6HvWqavGIneIxC57JSL77CQ7epZPOf2OJAt1aX3nznVDQhQrdnoK7uI3nsfkkY.mp4" data-hero-type="video">
+        <div class="reel-thumb reel-placeholder">
+          <video src="images/SnapInsta.to_AQOJOSQATMHYtGgs3TA0EtcwCaMUhj6IcFGjRuLei6HvWqavGIneIxC57JSL77CQ7epZPOf2OJAt1aX3nznVDQhQrdnoK7uI3nsfkkY.mp4" muted loop playsinline></video>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Concerts & Shows</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Events</span>
+            <span class="reel-title-tag">Concerts & Shows</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-item snap-start shrink-0" data-category="events" data-title="Weddings & Celebrations" data-desc="Life's biggest moments" data-hero-src="images/SnapInsta.to_AQPu1yTS_xwYvEz4E9HZg2RPULkserTdtFSeMBLe0xd57QvaZWF758olus3s8cflCu8eXjTI7s0Y7ovAv3dg3wndtQnP8kECjL_hPGg.mp4" data-hero-type="video">
+        <div class="reel-thumb reel-placeholder">
+          <video src="images/SnapInsta.to_AQPu1yTS_xwYvEz4E9HZg2RPULkserTdtFSeMBLe0xd57QvaZWF758olus3s8cflCu8eXjTI7s0Y7ovAv3dg3wndtQnP8kECjL_hPGg.mp4" muted loop playsinline></video>
+          <div class="reel-placeholder-inner">
+            <svg class="w-6 h-6 text-[#383838] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            <span class="font-['Space_Mono'] text-[8px] text-[#383838] tracking-wider uppercase">Celebrations</span>
+          </div>
+          <div class="reel-thumb-label">
+            <span class="reel-cat-tag">Events</span>
+            <span class="reel-title-tag">Weddings & Celebrations</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /reel-track -->
+  </div>
+
+  <!-- ── PROGRESS DOTS ── -->
+  <div class="max-w-7xl mx-auto px-8 md:px-16 pb-16">
+    <div id="reel-dots" class="flex gap-1.5 items-center">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+</section>
     <!-- ===== SERVICES ===== -->
     <section
       id="services"
@@ -1702,5 +1936,6 @@
       </div>
     </footer>
     <script src="js/main.js"></script>
+    <script src="js/portfolio.js"></script>
   </body>
 </html>
